@@ -51,13 +51,11 @@ When you run the program, it displays the cafe menu:
 | `static` | Internal helper functions (`print_menu`, `calculate_totals`, `clear_input_buffer`) |
 | Macros (`#define`) | Configurable `MAX_MENU`, `MAX_ORDER`, and `TAX_RATE` constants |
 
-## Files and Team
+## Team
 
-| Member | Module | File |
-| :--- | :--- | :--- |
-| Aafreeda M (Team Lead) | Menu display and billing calculations | `[menu_bill.c]` |
-| Afritha F | Order intake and validation | `[order.c]` |
-| Gurudarshini | Receipt formatting / file export | `[receipt.c]` |
-| Hasvitha | Main driver and integration | `[main.c]` |
-
-`main.c` contains the main program flow and `[cafe.h]` contains the shared structures and function declarations.
+| Member | Module |
+| :--- | :--- |
+| Aafreeda M (Team Lead) | Menu display and billing calculations |
+| Afritha F | Order intake and validation |
+| Gurudarshini | Receipt formatting / file export |
+| Hasvitha | Main driver and integration |
