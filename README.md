@@ -19,40 +19,14 @@ Handling cafe orders and calculating bills manually during rush hours is slow an
 ## Preview
 
 When you run the program, it displays the cafe menu:
+<img width="385" height="213" alt="image" src="https://github.com/user-attachments/assets/f8ec535b-a330-40d7-8c29-7e89c1e5c0e3" />
 
-==================== CAFE MENU ====================
-ID   Item                              Price
----------------------------------------------------
-1    Espresso                          $3.50
-2    Cappuccino                        $4.25
-3    Cold Brew                         $4.00
-4    Croissant                         $3.00
-5    Chocolate Muffin                  $3.25
-6    Grilled Sandwich                  $5.50
-===================================================
 
-**Taking an order**
-Enter item ID (0 to finish): 2
-Enter quantity: 2
-Added: Cappuccino x2 ($8.50)
-
-Enter item ID (0 to finish): 4
-Enter quantity: 1
-Added: Croissant x1 ($3.00)
-
-Enter item ID (0 to finish): 0
+**Finishing order**
+<img width="395" height="160" alt="image" src="https://github.com/user-attachments/assets/54e3c0c4-c297-440c-8e08-70a5738260c5" />
 
 **Bill summary**
-================== ORDER SUMMARY ==================
-Item                         Qty      Price    Total
-----------------------------------------------------
-Cappuccino                   2        $4.25    $8.50
-Croissant                    1        $3.00    $3.00
-----------------------------------------------------
-Subtotal                                      $11.50
-Tax (5%)                                       $0.58
-Grand Total                                   $12.08
-====================================================
+<img width="401" height="182" alt="image" src="https://github.com/user-attachments/assets/f4081eb1-dbe9-4a02-b5fa-93f48eb151b2" />
 
 ## Algorithm
 1. Start and initialize the cafe menu array (MenuItem).
@@ -74,7 +48,6 @@ Grand Total                                   $12.08
 | `static` | Internal helper functions (`print_menu`, `calculate_totals`, `clear_input_buffer`) |
 | Macros (`#define`) | Configurable `MAX_MENU`, `MAX_ORDER`, and `TAX_RATE` constants |
 
-## Files and Team
 ## Files and Team
 
 | Member | Module | File |
