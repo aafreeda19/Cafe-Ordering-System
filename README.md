@@ -1,179 +1,87 @@
-# Cafe-Ordering-System
-#include <stdio.h>
-#include <string.h>
+# Cafe Ordering System
 
-#define MAX_MENU 6
-#define MAX_ORDER 50
-#define TAX_RATE 0.05
+A menu-driven C project to display cafe items, take customer orders, calculate item totals and tax, and generate an itemized bill.
 
-typedef struct {
-    int id;
-    char name[40];
-    double price;
-} MenuItem;
+C Programming Project (U25RCSG01)
 
-typedef struct {
-    char name[40];
-    int quantity;
-    double unit_price;
-    double line_total;
-} OrderItem;
+## Problem Statement
 
-static void clear_input_buffer(void) {
-    int ch;
-    while ((ch = getchar()) != '\n' && ch != EOF) {
-    }
-}
+Handling cafe orders and calculating bills manually during rush hours is slow and prone to arithmetic errors. This program automates menu display, records multi-item customer orders, computes subtotals with tax, and prints formatted receipts cleanly.
 
-/* Pointer to a MenuItem (const pointer to read-only item) */
-static void print_single_menu_item(const MenuItem *item) {
-    printf("%-4d %-28s $%9.2f\n", item->id, item->name, item->price);
-}
+## Features
 
-/* Array of MenuItem structs + string formatting */
-static void print_menu(const MenuItem menu[], int count) {
-    int i;
-    char header[60];
+* Display a formatted cafe menu with item IDs, names, and prices
+* Take customer orders with item selection and quantity tracking (up to `MAX_ORDER = 50`)
+* Automatic calculation of line totals, subtotal, 5% tax, and grand total
+* Input buffer handling to prevent skipped prompts during consecutive entries
+* **Unique feature: Itemized Receipt Generator** prints a clean, column-aligned summary of the entire order with exact tax breakdown
 
-    strcpy(header, "CAFE MENU");
-    printf("\n==================== %s ====================\n", header);
-    printf("%-4s %-28s %10s\n", "ID", "Item", "Price");
-    printf("---------------------------------------------------\n");
+## Preview
 
-    for (i = 0; i < count; i++) {
-        print_single_menu_item(&menu[i]);
-    }
+When you run the program, it displays the cafe menu:
 
-    printf("===================================================\n");
-}
+==================== CAFE MENU ====================
+ID   Item                              Price
+---------------------------------------------------
+1    Espresso                          $3.50
+2    Cappuccino                        $4.25
+3    Cold Brew                         $4.00
+4    Croissant                         $3.00
+5    Chocolate Muffin                  $3.25
+6    Grilled Sandwich                  $5.50
+===================================================
 
-/* Uses pointers to update subtotal, tax, and grand_total in caller */
-static void calculate_totals(const OrderItem orders[], int order_count,
-                             double *subtotal, double *tax, double *grand_total) {
-    int i;
-    const OrderItem *ptr = orders;
+**Taking an order**
+Enter item ID (0 to finish): 2
+Enter quantity: 2
+Added: Cappuccino x2 ($8.50)
 
-    *subtotal = 0.0;
-    for (i = 0; i < order_count; i++) {
-        *subtotal += (ptr + i)->line_total;
-    }
+Enter item ID (0 to finish): 4
+Enter quantity: 1
+Added: Croissant x1 ($3.00)
 
-    *tax = (*subtotal) * TAX_RATE;
-    *grand_total = (*subtotal) + (*tax);
-}
+Enter item ID (0 to finish): 0
 
-/* String copy/concatenation + pointer to order array */
-static void add_order_line(OrderItem *orders, int *order_count,
-                           const MenuItem *selected, int qty) {
-    OrderItem *current = orders + (*order_count);
-    char label[40];
+**Bill summary**
+================== ORDER SUMMARY ==================
+Item                         Qty      Price    Total
+----------------------------------------------------
+Cappuccino                   2        $4.25    $8.50
+Croissant                    1        $3.00    $3.00
+----------------------------------------------------
+Subtotal                                      $11.50
+Tax (5%)                                       $0.58
+Grand Total                                   $12.08
+====================================================
 
-    strcpy(label, selected->name);
-    strcpy(current->name, label);
-    current->quantity = qty;
-    current->unit_price = selected->price;
-    current->line_total = selected->price * qty;
+## Algorithm
+1. Start and initialize the cafe menu array (MenuItem).
+2. Display the formatted cafe menu to the user.
+3. Prompt the user to select an item ID and enter the quantity.
+4. If the choice is 0, proceed to billing; otherwise validate the ID, compute line_total, and store it in the OrderItem array.
+5. Repeat steps 3–4 until the user finishes ordering or reaches MAX_ORDER.
+6. Calculate subtotal, tax (5%), and grand_total using pointers.
+7. Display the final itemized bill and stop.
 
-    (*order_count)++;
-}
+## C Concepts Used
+| Concept | Use in this project |
+| :--- | :--- |
+| Arrays | Storing `MenuItem` list and customer `OrderItem` entries |
+| Functions | Modular menu display, buffer clearing, and bill calculation |
+| Pointers | Passing `MenuItem` read-only pointers and updating `subtotal`, `tax`, and `grand_total` in caller |
+| Structures | `MenuItem` and `OrderItem` |
+| Strings | Item names, headers, and formatted table alignment (`<string.h>`) |
+| `static` | Internal helper functions (`print_menu`, `calculate_totals`, `clear_input_buffer`) |
+| Macros (`#define`) | Configurable `MAX_MENU`, `MAX_ORDER`, and `TAX_RATE` constants |
 
-static void print_receipt(const OrderItem *orders, int order_count) {
-    int i;
-    double subtotal;
-    double tax;
-    double grand_total;
-    char greeting[80];
+## Files and Team
+## Files and Team
 
-    calculate_totals(orders, order_count, &subtotal, &tax, &grand_total);
+| Member | Module | File |
+| :--- | :--- | :--- |
+| Aafreeda M (Team Lead) | Menu display and billing calculations | `[menu_bill.c]` |
+| Afritha F | Order intake and validation | `[order.c]` |
+| Gurudarshini | Receipt formatting / file export | `[receipt.c]` |
+| Hasvitha | Main driver and integration | `[main.c]` |
 
-    printf("\n==================== RECEIPT ====================\n");
-    printf("%-22s %5s %8s %10s\n", "Item", "Qty", "Price", "Total");
-    printf("---------------------------------------------------\n");
-
-    for (i = 0; i < order_count; i++) {
-        const OrderItem *line = orders + i;
-        printf("%-22s %5d $%7.2f $%9.2f\n",
-               line->name,
-               line->quantity,
-               line->unit_price,
-               line->line_total);
-    }
-
-    printf("---------------------------------------------------\n");
-    printf("%-37s $%9.2f\n", "Subtotal:", subtotal);
-    printf("%-37s $%9.2f\n", "Tax (5%):", tax);
-    printf("%-37s $%9.2f\n", "Grand Total:", grand_total);
-    printf("===================================================\n");
-
-    strcpy(greeting, "Thank you for visiting");
-    strcat(greeting, "! Enjoy your order.");
-    printf("%s\n\n", greeting);
-}
-
-int main(void) {
-    MenuItem menu[MAX_MENU] = {
-        {1, "Espresso", 2.50},
-        {2, "Cappuccino", 3.75},
-        {3, "Iced Latte", 4.25},
-        {4, "Matcha Latte", 4.50},
-        {5, "Butter Croissant", 3.00},
-        {6, "Blueberry Muffin", 2.75}
-    };
-
-    OrderItem orders[MAX_ORDER];
-    int order_count = 0;
-    int choice;
-    int qty;
-    const MenuItem *selected_ptr;
-    char welcome_msg[60] = "Welcome to the Cozy Corner Cafe!";
-
-    printf("%s\n", welcome_msg);
-
-    while (1) {
-        print_menu(menu, MAX_MENU);
-        printf("Enter item ID to order (0 to finish): ");
-
-        if (scanf("%d", &choice) != 1) {
-            printf("Invalid input. Please enter a number.\n");
-            clear_input_buffer();
-            continue;
-        }
-        clear_input_buffer();
-
-        if (choice == 0) {
-            break;
-        }
-
-        if (choice < 1 || choice > MAX_MENU) {
-            printf("Invalid item ID. Please choose between 1 and %d.\n", MAX_MENU);
-            continue;
-        }
-
-        selected_ptr = &menu[choice - 1];
-
-        printf("Enter quantity for %s: ", selected_ptr->name);
-        if (scanf("%d", &qty) != 1 || qty <= 0) {
-            printf("Please enter a positive quantity.\n");
-            clear_input_buffer();
-            continue;
-        }
-        clear_input_buffer();
-
-        if (order_count >= MAX_ORDER) {
-            printf("Order limit reached (%d items).\n", MAX_ORDER);
-            break;
-        }
-
-        add_order_line(orders, &order_count, selected_ptr, qty);
-        printf("Added %d x %s ($%.2f)\n",
-               qty, selected_ptr->name, selected_ptr->price * qty);
-    }
-
-    if (order_count == 0) {
-        printf("\nNo items ordered. Goodbye!\n");
-    } else {
-        print_receipt(orders, order_count);
-    }
-
-    return 0;
-}
+`main.c` contains the main program flow and `[cafe.h]` contains the shared structures and function declarations.
