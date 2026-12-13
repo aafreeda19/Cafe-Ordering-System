@@ -19,13 +19,16 @@ Handling cafe orders and calculating bills manually during rush hours is slow an
 ## Preview
 
 When you run the program, it displays the cafe menu:
+
 <img width="385" height="213" alt="image" src="https://github.com/user-attachments/assets/f8ec535b-a330-40d7-8c29-7e89c1e5c0e3" />
 
 
 **Finishing order**
+
 <img width="395" height="160" alt="image" src="https://github.com/user-attachments/assets/54e3c0c4-c297-440c-8e08-70a5738260c5" />
 
 **Bill summary**
+
 <img width="401" height="182" alt="image" src="https://github.com/user-attachments/assets/f4081eb1-dbe9-4a02-b5fa-93f48eb151b2" />
 
 ## Algorithm
